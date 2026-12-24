@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — Courier of the Nine Bells</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #14201a;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #f3e9d2;
+    user-select: none; -webkit-user-select: none;
+  }
+  #wrap { position: fixed; inset: 0; }
+  canvas#game { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at 50% 38%, rgba(24,44,34,.88), rgba(8,16,12,.96) 75%);
+    z-index: 10; padding: 24px; box-sizing: border-box;
+  }
+  .hidden { display: none !important; }
+  .kicker { letter-spacing: .42em; font-size: 13px; color: #d9b96a; text-transform: uppercase; margin-bottom: 10px; }
+  h1.title {
+    margin: 0 0 6px; font-size: 64px; line-height: 1.02; font-weight: 700;
+    color: #f7ead0; text-shadow: 0 3px 0 #6b4a1f, 0 10px 34px rgba(0,0,0,.65);
+  }
+  .subtitle { font-size: 21px; font-style: italic; color: #cfe3c8; margin: 0 0 18px; }
+  .story { max-width: 640px; font-size: 16.5px; line-height: 1.55; color: #e8dcbc; margin: 0 0 20px; }
+  .controls {
+    display: grid; grid-template-columns: auto auto; gap: 5px 18px;
+    font-size: 15px; color: #d8e6cf; margin-bottom: 24px; text-align: left;
+  }
+  .controls b { color: #ffd97a; font-family: "Courier New", monospace; font-weight: 700; text-align: right; }
+  button.big {
+    font-family: Georgia, serif; font-size: 21px; font-weight: 700; letter-spacing: .04em;
+    color: #2b1d08; background: linear-gradient(#ffe9a8, #e8b84b);
+    border: 2px solid #8a6420; border-radius: 12px; padding: 13px 42px; cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0,0,0,.5), inset 0 1px 0 #fff8dd;
+  }
+  button.big:hover { filter: brightness(1.07); }
+  button.big:active { transform: translateY(2px); }
+  .hint { margin-top: 14px; font-size: 13.5px; color: #a9bfa0; }
+  h2.panel-title { font-size: 42px; margin: 0 0 12px; color: #f7ead0; text-shadow: 0 3px 0 #6b4a1f; }
+  .stats { font-size: 18px; line-height: 1.7; color: #e8dcbc; margin-bottom: 22px; }
+  .stats b { color: #ffd97a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="startScreen" class="overlay">
+    <div class="kicker">An open-world courier tale</div>
+    <h1 class="title">Emberfall Vale</h1>
+    <p class="subtitle">Courier of the Nine Bells</p>
+    <p class="story">
+      The nine bells of the vale have fallen silent, and the festival letters must still get through.
+      Cross pine forest, glass lake, dune and snowfield on foot or by runabout, follow the golden
+      route, help the folk of every landmark, and ring the Bramblewick bell before the season turns.
+    </p>
+    <div class="controls">
+      <b>W A S D / Arrows</b><span>walk &amp; drive</span>
+      <b>Shift</b><span>sprint (uses stamina)</span>
+      <b>E</b><span>talk, pick up, enter / leave the runabout</span>
+      <b>Mouse click</b><span>set a waypoint &nbsp;·&nbsp; wheel zooms the camera</span>
+      <b>M</b><span>open the vale map</span>
+      <b>P / Esc</b><span>pause &nbsp;·&nbsp; <b style="text-align:left">N</b> mute sound</span>
+    </div>
+    <button id="startBtn" class="big">Begin the delivery</button>
+    <div class="hint">Best played full-screen with sound on. Everything runs offline, in this one page.</div>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden">
+    <h2 class="panel-title">Paused</h2>
+    <p class="story">The vale waits. Your route, letters and lantern are right where you left them.</p>
+    <button id="resumeBtn" class="big">Keep travelling</button>
+    <div class="hint">Press P or Esc to resume · N toggles sound</div>
+  </div>
+
+  <div id="doneScreen" class="overlay hidden">
+    <div class="kicker">The bell rings over the vale</div>
+    <h2 class="panel-title">Every letter delivered</h2>
+    <div id="doneStats" class="stats"></div>
+    <button id="roamBtn" class="big">Keep roaming the vale</button>
+    <div class="hint">Free roam: gather the remaining glowshards, visit every landmark, chase the weather.</div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
